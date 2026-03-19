@@ -239,4 +239,3 @@ namespace color_point_cloud {
     typedef std::shared_ptr<const CameraType> CameraTypeConstPtr;
 
 } // namespace color_point_cloud
-

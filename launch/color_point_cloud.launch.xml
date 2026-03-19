@@ -7,7 +7,12 @@
     <arg name="image_topic_last_name" default="/image_raw"/>
     <arg name="camera_info_topic_last_name" default="/camera_info"/>
 
+    <node pkg="tf2_ros" exec="static_transform_publisher" name="hesai_lidar_to_default_cam" output="screen"
+          args="--x -0.07 --y -0.07 --z 0.27 --roll 0.2 --pitch -1.57 --yaw 0.78 --frame-id hesai_lidar --child-frame-id default_cam"/>
+
     <node pkg="color_point_cloud" exec="color_point_cloud" name="color_point_cloud" output="screen">
+        <remap from="/camera/image_raw" to="/image_raw"/>
+        <remap from="/camera/camera_info" to="/camera_info"/>
         <param name="timeout_sec" value="$(var timeout_sec)"/>
         <param name="point_cloud_topic" value="$(var point_cloud_topic)"/>
         <param name="point_cloud_frame_id" value="$(var point_cloud_frame_id)"/>
